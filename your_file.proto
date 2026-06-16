@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+import "nanopb.proto";
+
+message TestMessage {
+  int32 id = 1 [(nanopb).int_size = IS_8];
+  int32 idprueba = 16;
+  string name_max_size = 3 [(nanopb).max_length = 22];
+
+  //array usamos repeated
+  repeated int32 lista_numeros = 4 [(nanopb).max_count = 5];
+  repeated string etiquetas = 5 [(nanopb).max_count = 5,(nanopb).max_length = 15];
+
+  Test2 sub_mensaje = 7;
+  repeated Test2 array_subs = 8 [(nanopb).max_count = 3];
+
+  Test3 sub_message3 = 9;
+  repeated Test3 array_subs3 = 10 [(nanopb).max_count = 4];
+
+}
+
+message Test2{
+  int32 my_int8 = 1 [(nanopb).int_size = IS_8];
+  int32 my_int16 = 2 [(nanopb).int_size = IS_16];
+  bool prueba1 = 3;
+  bool value2 = 4;
+  bool prueba2 = 5;
+  reserved 6 to 10;
+
+  Test3 sub_messageeee = 11;
+  repeated Test3 array_subsssss = 12 [(nanopb).max_count = 4];
+}
+
+message Test3{
+  int32 vals1 = 1;
+  bool xx = 2;
+  reserved 3 to 9;
+  repeated bool flags = 11 [(nanopb).max_count = 4];
+  bool x32 = 12;
+  reserved 13 to 19;
+}
+
+enum MessageID {
+    MSG_ID_UNKNOWN = 0; // Not value not valid, enforced by protobuf
+
+    MSG_ID_LIGHT_SET_OPERATION_MODE = 1;
+    MSG_ID_LIGHT_SET_INTENSITY = 2;
+    MSG_ID_LIGHT_GET_STATUS = 3;
+    MSG_ID_LIGHT_EVENT = 4;
+
+    MSG_ID_STROBE_ENABLE = 5;
+    MSG_ID_STROBE_STATUS = 6;
+
+    MSG_ID_LINEAR_AXIS_STATUS = 7;
+}
